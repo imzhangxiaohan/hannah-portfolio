@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">成果档案</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <span class="brand-mark">成</span>
+        <div>
+          <h1 id="site-name">成果档案</h1>
+          <p id="tagline">WorkBuddy 协作成果与过程记录</p>
+        </div>
+      </div>
+      <a class="admin-link" href="/admin" title="后台管理">管理 →</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="latest" class="hero" hidden>
+      <div class="hero-label">最近更新</div>
+      <h2 id="latest-title"></h2>
+      <p id="latest-summary" class="summary"></p>
+      <div class="hero-meta" id="latest-meta"></div>
+    </section>
+
+    <section class="timeline-section">
+      <div class="section-head">
+        <h2>周报时间线</h2>
+        <span id="post-count" class="count"></span>
+      </div>
+      <div id="timeline" class="timeline"></div>
+      <div id="empty" class="empty" hidden>
+        <p>还没有同步记录。</p>
+        <p class="muted">每周同步任务运行后，成果会自动出现在这里。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>由 WorkBuddy 自动同步 · 每周更新</span>
+      <span id="updated-at"></span>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

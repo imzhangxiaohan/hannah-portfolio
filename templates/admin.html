@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <span class="brand-mark">管</span>
+        <div>
+          <h1>后台管理</h1>
+          <p>编辑站点信息与周报记录</p>
+        </div>
+      </div>
+      <a class="admin-link" href="/">← 返回前台</a>
+    </div>
+  </header>
+
+  <main class="wrap admin-wrap">
+    <div id="login-panel" class="panel">
+      <h2>输入管理口令</h2>
+      <p class="muted">口令保存在当前浏览器，不会发送到第三方。</p>
+      <div class="form-row">
+        <input type="password" id="token-input" placeholder="管理口令" autocomplete="off">
+        <button id="login-btn" class="btn primary">进入</button>
+      </div>
+      <p id="login-error" class="error" hidden>口令不正确，请重试。</p>
+    </div>
+
+    <div id="admin-content" hidden>
+      <section class="panel">
+        <h2>站点设置</h2>
+        <div class="form-grid">
+          <label>站点名称<input type="text" id="setting-name"></label>
+          <label>副标题<input type="text" id="setting-tagline"></label>
+        </div>
+        <button id="save-settings" class="btn">保存设置</button>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>周报记录</h2>
+          <button id="new-post" class="btn primary">+ 新增</button>
+        </div>
+        <div id="editor" class="editor" hidden>
+          <h3 id="editor-title">新增周报</h3>
+          <input type="hidden" id="edit-id">
+          <div class="form-grid">
+            <label>周起始日（YYYY-MM-DD）<input type="date" id="edit-week-start"></label>
+            <label>周结束日<input type="date" id="edit-week-end"></label>
+            <label class="full">标题<input type="text" id="edit-title"></label>
+            <label class="full">摘要<textarea id="edit-summary" rows="3"></textarea></label>
+            <label class="full">过程亮点（每行一条）<textarea id="edit-highlights" rows="5"></textarea></label>
+            <label class="full">成果产出（每行一条）<textarea id="edit-deliverables" rows="5"></textarea></label>
+            <label class="full">数据来源<input type="text" id="edit-source" placeholder="例如：.workbuddy/memory + 工作区文件"></label>
+          </div>
+          <div class="form-row">
+            <button id="save-post" class="btn primary">保存</button>
+            <button id="cancel-edit" class="btn">取消</button>
+          </div>
+        </div>
+        <div id="admin-list" class="admin-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/static/admin.js"></script>
+</body>
+</html>
